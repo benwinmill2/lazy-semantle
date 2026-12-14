@@ -14,7 +14,7 @@ Well I was right but not exactly. The program in this repo is the result of this
 
 
 
-How to use ts: 
+# How to use ts: 
 
 You need Python 3. Put `semantle.py` and `semantle_data.npz` in the same folder, then open a terminal in that folder and run:
 
@@ -28,7 +28,7 @@ On Windows, activate with `venv\Scripts\activate` instead of `source venv/bin/ac
 
 Each time you open a new terminal window, run `source venv/bin/activate` again before playing
 
-# I'm set up, now what? 
+I'm set up, now what? 
 
 1. Open Semantle and guess charmed
 2. Note the score the game shows, for example 7.31, and run:
