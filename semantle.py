@@ -23,8 +23,7 @@ def best_guess(V, rem, pool, step=250):
     best, bh = pool[0], -1.0
     for s in range(0, len(pool), step):
         P = pool[s:s + step]
-        S = np.rint(V[P] @ V[rem].T * 1000).astype(np.int64) + 1000      # 0.1-point buckets
-        S += np.arange(len(P))[:, None] * 20001
+        S = np.rint(V[P] @ V[rem].T * 10000).astype(np.int64) + 10000
         c = np.bincount(S.ravel(), minlength=len(P) * 20001).reshape(len(P), 20001)
         p = c / len(rem)
         h = -np.where(c > 0, p * np.log2(np.where(c > 0, p, 1)), 0).sum(1)
