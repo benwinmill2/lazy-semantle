@@ -14,7 +14,7 @@ Well I was right but not exactly. An LLM can't do the triangulating by feel, but
 
 
 
-# How to use ts: 
+# How to use: 
 
 You need Python 3. Put `semantle.py` and `semantle_data.npz` in the same folder, then open a terminal in that folder and run:
 
