@@ -43,4 +43,6 @@ I'm set up, now what?
    python semantle.py play charmed:7.31 direct:5.74
    ```
 
-4. Repeat until it says `candidates left: 1`. That word is the answer. go brag to your friends about your new talent.
+4. Repeat until it says `candidates left: 1`. That word is the answer.
+
+5. go brag to your friends about your new talent.
