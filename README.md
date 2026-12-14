@@ -7,7 +7,7 @@ I was in your place too, and so my beautiful brain with the help of claude (than
 
 The thought process that went into this was as follows: 
 
-* Semantle encodes the meaning of each word using googles Word2Vec, a very simple neural network.
+* Semantle encodes the meaning of each word using Google's Word2Vec, a very simple neural network.
 * My original thought was that LLM's might have some ability to try and triangulate (or 301-angulating??) the word based on some very small amount of guesses. 
 
 Well I was right but not exactly. The program in this repo is the result of this 15 minute gander into the world of Word2Vec.
