@@ -1,7 +1,7 @@
 """Compact Semantle solver.
 
   python semantle.py build [w2v.gz]            one-time: makes semantle_data.npz (~20 MB)
-  python semantle.py play word:score ... [--hints NEAR TENTH THOUSANDTH]
+  python semantle.py play word:score ...
   python semantle.py sim 300                   benchmark on random common words (needs build files)
 
 Vocabulary = top VOCAB lowercase words of Google News word2vec. Vectors stored as float16.
@@ -43,12 +43,6 @@ def choose(V, rem, rng):
     return best_guess(V, rem, pool)
 
 
-def rank_by_hints(rem, nn, h):
-    """Order candidates by how well their (1st, 10th, 1000th) neighbor sims match the game's hints."""
-    h = np.array(h)
-    return rem[np.argsort((np.abs(nn[rem] - h) * [2, 1, 1.5]).sum(1))]
-
-
 def build(src='w2v.gz'):
     from gensim.models import KeyedVectors
     kv = KeyedVectors.load_word2vec_format(src, binary=True, limit=300000); kv.fill_norms()
@@ -69,9 +63,6 @@ def build(src='w2v.gz'):
 
 
 def play(args):
-    hints = None
-    if '--hints' in args:
-        k = args.index('--hints'); hints = [float(x) for x in args[k + 1:k + 4]]; args = args[:k]
     V, W, nn, first = load(); idx = {w: i for i, w in enumerate(W)}
     rem = np.arange(len(W))
     for a in args:
@@ -82,9 +73,6 @@ def play(args):
         rem = r
     print('candidates left:', len(rem))
     if not len(rem): return print('none: target outside vocab or a score was mistyped')
-    if hints and len(rem) > 1:
-        top = rank_by_hints(rem, nn, hints)[:8]
-        print('best hint matches:', [(W[i], *nn[i].round(2)) for i in top[:5]]); print('NEXT GUESS:', W[top[0]]); return
     print('NEXT GUESS:', first if not args else W[choose(V, rem, np.random.default_rng(0))])
 
 
