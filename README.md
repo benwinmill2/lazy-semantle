@@ -45,4 +45,4 @@ I'm set up, now what?
 
 4. Repeat until it says `candidates left: 1`. That word is the answer.
 
-5. go brag to your friends about your new talent.
+5. Go brag to your friends about your new talent.
